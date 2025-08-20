@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'register.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,7 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false, // hides the debug banner
+      debugShowCheckedModeBanner: false,
       home: const HomePage(),
     );
   }
@@ -27,24 +28,22 @@ class HomePage extends StatelessWidget {
         leading: Padding(
           padding: const EdgeInsets.only(top: 28),
           child: IconButton(
-            icon: Icon(Icons.arrow_back, size: 24),
+            icon: const Icon(Icons.arrow_back, size: 24),
             onPressed: () {
-              Navigator.pop(context);
+              if (Navigator.canPop(context)) {
+                Navigator.pop(context);
+              }
             },
           ),
         ),
       ),
-
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 1- title ("Welcome !")
-          const SizedBox(height: 3), // spacing from top
-          Padding(
-            padding: const EdgeInsets.only(
-              left: 18,
-            ), // same as IconButton default
-            child: const Text(
+          const SizedBox(height: 3),
+          const Padding(
+            padding: EdgeInsets.only(left: 18),
+            child: Text(
               'Welcome!',
               style: TextStyle(
                 fontFamily: 'Poppins',
@@ -55,11 +54,10 @@ class HomePage extends StatelessWidget {
             ),
           ),
 
-          // 2- subtitle
           const Padding(
             padding: EdgeInsets.only(left: 19, top: 0),
             child: Text(
-              "Sign In To Countinue",
+              "Sign In To Continue",
               style: TextStyle(
                 fontFamily: "Poppins",
                 fontWeight: FontWeight.w500,
@@ -68,7 +66,6 @@ class HomePage extends StatelessWidget {
             ),
           ),
 
-          // 3- login fields (E-mail)
           const Padding(
             padding: EdgeInsets.only(left: 30, top: 8),
             child: Text(
@@ -82,17 +79,17 @@ class HomePage extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height: 4), // for space
+          const SizedBox(height: 4),
 
           Align(
-            alignment: Alignment.center, // Center horizontally
+            alignment: Alignment.center,
             child: Container(
               width: 380,
-              height: 55, // Adjust width to make it shorter
+              height: 55,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
-                boxShadow: [
+                boxShadow: const [
                   BoxShadow(
                     color: Colors.black12,
                     blurRadius: 6,
@@ -100,18 +97,17 @@ class HomePage extends StatelessWidget {
                   ),
                 ],
               ),
-
               child: TextField(
                 decoration: InputDecoration(
                   hintText: "E-mail....",
-                  hintStyle: TextStyle(
+                  hintStyle: const TextStyle(
                     fontFamily: 'Poppins',
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                     color: Color(0xFF999999),
                   ),
                   border: InputBorder.none,
-                  contentPadding: EdgeInsets.symmetric(
+                  contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 14,
                   ),
@@ -120,8 +116,8 @@ class HomePage extends StatelessWidget {
             ),
           ),
 
-          const SizedBox(height: 4), // for space
-          // 4- login fields (paswword)
+          const SizedBox(height: 4),
+
           const Padding(
             padding: EdgeInsets.only(left: 30, top: 8),
             child: Text(
@@ -135,17 +131,17 @@ class HomePage extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height: 4), // for space
+          const SizedBox(height: 4),
 
           Align(
-            alignment: Alignment.center, // Center horizontally
+            alignment: Alignment.center,
             child: Container(
               width: 380,
-              height: 55, // Adjust width to make it shorter
+              height: 55,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
-                boxShadow: [
+                boxShadow: const [
                   BoxShadow(
                     color: Colors.black12,
                     blurRadius: 6,
@@ -156,15 +152,15 @@ class HomePage extends StatelessWidget {
               child: TextField(
                 obscureText: true,
                 decoration: InputDecoration(
-                  hintText: "password....",
-                  hintStyle: TextStyle(
+                  hintText: "Password....",
+                  hintStyle: const TextStyle(
                     fontFamily: 'Poppins',
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                     color: Color(0xFF999999),
                   ),
                   border: InputBorder.none,
-                  contentPadding: EdgeInsets.symmetric(
+                  contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 14,
                   ),
@@ -173,110 +169,86 @@ class HomePage extends StatelessWidget {
             ),
           ),
 
-          SizedBox(height: 16), // for space
-          // 5- Sign In button
+          const SizedBox(height: 16),
+
           Align(
             alignment: Alignment.center,
             child: ElevatedButton(
               onPressed: () {
-                // Your navigation logic here
+                // Add your sign in logic here
               },
               style: ButtonStyle(
-                minimumSize: WidgetStateProperty.all(
-                  const Size(390, 60),
-                ), // change size
+                minimumSize: WidgetStateProperty.all(const Size(390, 60)),
                 backgroundColor: WidgetStateProperty.all(
                   const Color(0xFFD692E3),
-                ), // change color
+                ),
                 shape: WidgetStateProperty.all(
                   RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(17), // change radius
-                  ),
-                ),
-                textStyle: WidgetStateProperty.all(
-                  const TextStyle(
-                    // ??
+                    borderRadius: BorderRadius.circular(17),
                   ),
                 ),
               ),
-
               child: const Text(
                 "Sign In",
                 style: TextStyle(
-                  color: Color.fromARGB(255, 255, 255, 255),
+                  color: Colors.white,
                   fontFamily: "Poppins",
                   fontSize: 15,
-                  fontWeight: FontWeight.w100,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ),
           ),
 
-          SizedBox(height: 32), // for space
-          //6 - Or sign with
+          const SizedBox(height: 32),
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 20),
             child: Row(
               children: [
-                Expanded(child: Divider(color: Colors.black, thickness: 1)),
+                const Expanded(
+                  child: Divider(color: Colors.black, thickness: 1),
+                ),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Text(
                     "Or sign with",
                     style: TextStyle(
-                      color: Color.fromARGB(118, 102, 101, 101),
+                      color: Colors.grey[600],
                       fontFamily: "Poppins",
                       fontSize: 12,
                     ),
                   ),
                 ),
-                Expanded(child: Divider(color: Colors.black, thickness: 1)),
-              ], // Row children
+                const Expanded(
+                  child: Divider(color: Colors.black, thickness: 1),
+                ),
+              ],
             ),
           ),
 
-          // 6- Continue with Google & Facebook
           Align(
             alignment: Alignment.center,
             child: ElevatedButton(
               onPressed: () {
-                // Your navigation logic here
+                // Add Google sign in logic
               },
-              style: ButtonStyle(
-                minimumSize: WidgetStateProperty.all(
-                  const Size(390, 60),
-                ), // change size
-                backgroundColor: WidgetStateProperty.all(
-                  const Color.fromARGB(255, 255, 255, 255),
-                ), // change color
-                elevation: WidgetStateProperty.all(5), // shadow
-                shadowColor: WidgetStateProperty.all(
-                  Colors.grey.withOpacity(0.4),
-                ),
-                shape: WidgetStateProperty.all(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(17), // change radius
-                  ),
-                ),
-                textStyle: WidgetStateProperty.all(
-                  const TextStyle(
-                    // ??
-                  ),
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size(390, 60),
+                backgroundColor: Colors.white,
+                elevation: 5,
+                shadowColor: Colors.grey.withOpacity(0.4),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(17),
                 ),
               ),
-
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    padding: const EdgeInsets.all(6), // space inside circle
+                    padding: const EdgeInsets.all(6),
                     decoration: const BoxDecoration(
-                      color: Color.fromARGB(
-                        255,
-                        255,
-                        255,
-                        255,
-                      ), // circle background color
+                      color: Colors.white,
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
@@ -292,26 +264,27 @@ class HomePage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  const Text(
+                  Text(
                     "Continue with Google",
                     style: TextStyle(
-                      color: Color.fromARGB(118, 102, 101, 101),
+                      color: Colors.grey[600],
                       fontFamily: "Poppins",
                       fontSize: 15,
-                      fontWeight: FontWeight.w100,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
-                ], // row children
+                ],
               ),
             ),
           ),
 
-          SizedBox(height: 16), // for space
+          const SizedBox(height: 16),
+
           Align(
             alignment: Alignment.center,
             child: ElevatedButton(
               onPressed: () {
-                // Your navigation logic here
+                // Add Facebook sign in logic
               },
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(390, 60),
@@ -326,48 +299,55 @@ class HomePage extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   SvgPicture.asset(
-                    // Facebook icon
                     'assets/icons/Facebook-icon.svg',
                     height: 24,
                   ),
-
                   const SizedBox(width: 10),
-
-                  const Text(
+                  Text(
                     "Continue with Facebook",
                     style: TextStyle(
-                      color: Color.fromARGB(118, 102, 101, 101),
+                      color: Colors.grey[600],
                       fontFamily: "Poppins",
                       fontSize: 15,
-                      fontWeight: FontWeight.w100,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
-                ], // Row children
+                ],
               ),
             ),
           ),
 
-          SizedBox(height: 100), // for space
+          const Spacer(),
 
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 150, vertical: 25),
+            padding: const EdgeInsets.only(bottom: 25),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Text(
-                    "Sigukljgrlktjopthrkho;",
-                    style: TextStyle(
-                      color: Color.fromARGB(118, 102, 101, 101),
-                      fontFamily: "Poppins",
-                      fontSize: 12,
-                    ),
+                Text(
+                  "Don't have an account? ",
+                  style: TextStyle(
+                    color: Colors.grey[600],
+                    fontFamily: "Poppins",
+                    fontSize: 14,
                   ),
+                ),
+                // In your main.dart file, update the Sign Up GestureDetector
+                GestureDetector(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const RegisterPage(),
+                      ),
+                    );
+                  },
+                  child: const Text("Sign Up"),
                 ),
               ],
             ),
           ),
-        ], // Coulmn children
+        ],
       ),
     );
   }
